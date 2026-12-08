@@ -13,10 +13,10 @@
  ***********************************************************************
 ________________________________________________________________________
   Log file output
-                                                       Time : 11:38:44
-                                                       Date : 02:10.2026
+                                                       Time : 12:41:22
+                                                       Date : 08:12.2026
 ________________________________________________________________________
- Opening main command file: .\htc_hawc2s\DTU_10MW_RWT_cone_hawc2s_hawc2s_1.htc
+ Opening main command file: .\htc_hawc2s\DTU_10MW_RWT_cone_flex_0.5.htc
  Current directory is C:\DTU\GIT\hawc2_coning\DTU_10_MW_Coning
  Reading data of main body : tower
  Succes opening ./data/DTU_10MW_RWT_Tower_st.dat
@@ -79,12 +79,12 @@ ________________________________________________________________________
  Fix1 constraint input commands read with succes
  Fix1 constraint input commands read with succes
  Fix1 constraint input commands read with succes
- Fix1 constraint input commands read with succes
- Fix1 constraint input commands read with succes
- Fix1 constraint input commands read with succes
  bearing2 constraint input commands read with succes
  bearing2 constraint input commands read with succes
  bearing2 constraint input commands read with succes
+ Fix1 constraint input commands read with succes
+ Fix1 constraint input commands read with succes
+ Fix1 constraint input commands read with succes
  constraint input commands read with succes
  Topologi commands read with succes
  Succes opening ./data/a_clt_table.dat
@@ -141,7 +141,7 @@ Warning: Zero lift aoa not between -15 and 15 deg at sect 12. Treated as fully s
 Warning: Zero lift aoa not between -15 and 15 deg at sect 13. Treated as fully separated.
 Warning: Zero lift aoa not between -15 and 15 deg at sect 14. Treated as fully separated.
 ********************* Computing steady state *********************
- Incl. torsional deform:  F
+ Incl. torsional deform:  T
  Incl. tip correction  :  T
  Incl. induction       :  T
  Comp. gradients       :  F

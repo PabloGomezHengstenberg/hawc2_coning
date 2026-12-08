@@ -26,18 +26,22 @@ TARGET_DIR = ROOT / "htc_hawc2s"  # where to save the htc files this script will
 
 GENSPEED = (0, 480)  # minimum and maximum generator speed [rpm]
 
-# make rigid hawc2s file for single-wsp opt file
-htc = MyHTC(MASTER_FILE)
-htc.make_hawc2s(
-    TARGET_DIR,
-    rigid=True,
-    append="_1wsp_0.0",
-    opt_path=f"./opt/dtu_10mw_1wsp.opt",
-    cone_angle=0.0,
-    compute_steady_states=True,
-    save_power=True,
-    save_induction=False,
-    genspeed=GENSPEED,
-)
+CONE_ANGLES = [0.0, 0.5, 1.0, 1.5, 2.0]  # additional coning [deg]
+
+# Make a flexible HAWC2S file for each coning angle.
+for cone_angle in CONE_ANGLES:
+    # Reload the master because make_hawc2s modifies the HTC object.
+    htc = MyHTC(MASTER_FILE)
+    htc.make_hawc2s(
+        TARGET_DIR,
+        rigid=False,
+        append=f"_flex_{cone_angle:.1f}",
+        opt_path="./opt/dtu_10mw_flex.opt",
+        cone_angle=cone_angle,
+        compute_steady_states=True,
+        save_power=True,
+        save_induction=False,
+        genspeed=GENSPEED,
+    )
 
 

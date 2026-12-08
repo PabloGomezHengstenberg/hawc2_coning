@@ -6,6 +6,38 @@ from lacbox.io import load_pwr
 
 ROOT = Path.cwd()
 
+# Geometry from _master_htc/DTU_10MW_RWT_cone.htc [m, deg].
+# Update these if the model geometry changes. Tower radii follow the
+# tower-clearance DLL settings, with a linear taper over the full tower.
+SHAFT_TILT_DEG = 5.0
+SHAFT_LENGTH_M = 7.1
+TOWER_HEIGHT_M = 115.63
+TOWERTOP_LENGTH_M = 2.75
+TOWER_BASE_RADIUS_M = 4.15
+TOWER_TOP_RADIUS_M = 2.75
+
+
+def estimate_tower_clearance(tip_x, tip_y, tip_z):
+    """Horizontal tip-to-tower surface gap at downward blade passage [m].
+
+    HAWC2S coordinates are relative to the rotor centre: y is positive
+    downwind, z is radial, and x is in-plane. Retain the sign of y.
+    Assumes an undeformed vertical tower, fixed shaft tilt, and a point tip;
+    excludes tower motion, blade thickness, and azimuth-dependent loading.
+    This is not a minimum-distance search over a full rotor revolution.
+    """
+    tilt = np.deg2rad(SHAFT_TILT_DEG)
+    hub_height = TOWER_HEIGHT_M + TOWERTOP_LENGTH_M + SHAFT_LENGTH_M * np.sin(tilt)
+    overhang = SHAFT_LENGTH_M * np.cos(tilt)
+    tip_height = hub_height - tip_y * np.sin(tilt) - tip_z * np.cos(tilt)
+    if np.any((tip_height < 0) | (tip_height > TOWER_HEIGHT_M)):
+        raise ValueError("Downward tip height is outside the tapered tower span.")
+    tower_radius = TOWER_BASE_RADIUS_M + (
+        TOWER_TOP_RADIUS_M - TOWER_BASE_RADIUS_M
+    ) * tip_height / TOWER_HEIGHT_M
+    upwind_distance = overhang - tip_y * np.cos(tilt) + tip_z * np.sin(tilt)
+    return np.hypot(tip_x, upwind_distance) - tower_radius
+
 
 # ============================================================
 # LOAD HAWC2S CONING CASES
@@ -20,7 +52,7 @@ for cone in cone_angles:
     pwr_path = (
         ROOT
         / "res_hawc2s"
-        / f"DTU_10MW_RWT_cone_hawc2s_hawc2s_{cone}.pwr"
+        / f"DTU_10MW_RWT_cone_flex_{cone}.pwr"
     )
 
     pwr = load_pwr(pwr_path)
@@ -33,6 +65,11 @@ for cone in cone_angles:
         "thrust": pwr["T_kN"],
         "cp":     pwr["Cp"],
         "ct":     pwr["Ct"],
+        "tip_y":  pwr["Tip_y_m"],
+        "clearance": estimate_tower_clearance(
+            pwr["Tip_x_m"], pwr["Tip_y_m"], pwr["Tip_z_m"]
+        ),
+        "flap_m": pwr["Flap_M_kNm"],
     }
 
 rated_wind_speed = 11.4
@@ -179,6 +216,7 @@ for cone in cone_angles:
         "thrust": pwr["T_kN"],
         "cp":     pwr["Cp"],
         "ct":     pwr["Ct"],
+        "tip_y":  pwr["Tip_y_m"],
         "flap_m": pwr["Flap_M_kNm"],   # check exact key
         "edge_m": pwr["Edge_M_kNm"],   # check exact key
         "aep":    pwr["P_kW"] * HOURS_YEAR,
@@ -322,5 +360,103 @@ axs[2].grid(axis="y", alpha=0.3)
 axs[2].set_ylim(0, max(flap_m_reduction) * 1.15)
 
 
+plt.tight_layout()
+plt.show()
+
+
+# ============================================================
+# FLAPWISE TIP POSITION
+# ============================================================
+
+# HAWC2S Tip_y_m is the out-of-plane position relative to the rotor
+# centre, including prebend and coning. It is not pure elastic deflection:
+# that requires subtracting a matching undeformed tip position. The wind-speed
+# sweep uses flexible cases; the legacy single-wind-speed cases are rigid.
+fig, axs = plt.subplots(1, 2, figsize=(12, 4.5))
+
+for cone, data in results.items():
+    axs[0].plot(data["wsp"], np.abs(data["tip_y"]), label=f"{cone:g}°")
+
+axs[0].set_xlabel("Wind Speed [m/s]")
+axs[0].set_ylabel("Absolute Out-of-plane Tip Position [m]")
+axs[0].set_title("Absolute Flapwise Tip Position")
+axs[0].legend(title="Cone angle")
+axs[0].grid(True)
+
+tip_y_1wsp = [
+    float(np.abs(np.squeeze(results_1wsp[cone]["tip_y"])))
+    for cone in cone_angles
+]
+axs[1].plot(cone_angles, tip_y_1wsp, "o-")
+axs[1].set_xlabel("Additional Cone Angle [deg]")
+axs[1].set_ylabel("Absolute Out-of-plane Tip Position [m]")
+single_wind_speed = float(np.squeeze(results_1wsp[0.0]["wsp"]))
+axs[1].set_title(f"Absolute Flapwise Tip Position at {single_wind_speed:g} m/s")
+axs[1].set_xticks(cone_angles)
+axs[1].grid(True)
+
+fig.suptitle("Tip position includes prebend and coning offsets")
+plt.tight_layout()
+plt.show()
+
+
+# ============================================================
+# FLAPWISE ROOT BENDING MOMENT
+# ============================================================
+
+fig, axs = plt.subplots(1, 2, figsize=(12, 4.5))
+
+for cone, data in results.items():
+    axs[0].plot(data["wsp"], data["flap_m"] / 1e3, label=f"{cone:g}°")
+
+axs[0].set_xlabel("Wind Speed [m/s]")
+axs[0].set_ylabel("Flapwise Root Bending Moment [MN m]")
+axs[0].set_title("Flapwise Root Bending Moment")
+axs[0].legend(title="Cone angle")
+axs[0].grid(True)
+
+flap_m_1wsp = [
+    float(np.squeeze(results_1wsp[cone]["flap_m"])) / 1e3
+    for cone in cone_angles
+]
+axs[1].plot(cone_angles, flap_m_1wsp, "o-")
+axs[1].set_xlabel("Additional Cone Angle [deg]")
+axs[1].set_ylabel("Flapwise Root Bending Moment [MN m]")
+axs[1].set_title(f"Flapwise Root Bending Moment at {single_wind_speed:g} m/s")
+axs[1].set_xticks(cone_angles)
+axs[1].grid(True)
+
+plt.tight_layout()
+plt.show()
+
+
+# ============================================================
+# ESTIMATED TOWER CLEARANCE -- FLEXIBLE CONFIGURATIONS
+# ============================================================
+
+fig, axs = plt.subplots(1, 2, figsize=(12, 4.5))
+minimum_clearances = []
+for cone, data in results.items():
+    axs[0].plot(data["wsp"], data["clearance"], label=f"{cone:g}°")
+    index = np.argmin(data["clearance"])
+    minimum_clearances.append(data["clearance"][index])
+    print(
+        f"Estimated downward-passage tower clearance, {cone:g}° coning: "
+        f"minimum {data['clearance'][index]:.2f} m "
+        f"at {data['wsp'][index]:g} m/s"
+    )
+
+axs[0].set_xlabel("Wind Speed [m/s]")
+axs[0].set_title("Estimated Clearance at Downward Passage")
+axs[0].legend(title="Cone angle")
+axs[1].plot(cone_angles, minimum_clearances, "o-")
+axs[1].set_xlabel("Additional Cone Angle [deg]")
+axs[1].set_xticks(cone_angles)
+axs[1].set_title("Minimum over Sampled Wind Speeds")
+for ax in axs:
+    ax.set_ylabel("Estimated Tip-to-tower Clearance [m]")
+    ax.axhline(0, color="black", linestyle="--", linewidth=0.8)
+    ax.grid(True)
+fig.suptitle("Geometric estimate: fixed tower, point blade tip")
 plt.tight_layout()
 plt.show()

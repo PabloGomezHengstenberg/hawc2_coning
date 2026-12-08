@@ -241,6 +241,20 @@ class MyHTC(HTCFile):
 
         self._del_not_h2s_blocks()
 
+        # HAWC2S only supports z-axis bearings. Fixed coning is already
+        # prescribed by the body orientations; lock its x-axis joints here.
+        # Keep the master and the HAWC2 controller-driven bearings unchanged.
+        constraints = self.new_htc_structure.constraint
+        for key, joint in list(constraints.contents.items()):
+            if joint.name_ == "bearing2" and "name" in joint:
+                if joint["name"].values[0] in ("cone1", "cone2", "cone3"):
+                    body1 = list(joint.body1.values)
+                    body2 = list(joint.body2.values)
+                    del constraints.contents[key]
+                    fixed = constraints.add_section("fix1", allow_duplicate=True)
+                    fixed.add_line("body1", body1)
+                    fixed.add_line("body2", body2)
+
         defl_flag = [1, 0][rigid]
         self.hawcstab2.operational_data.include_torsiondeform = defl_flag
 

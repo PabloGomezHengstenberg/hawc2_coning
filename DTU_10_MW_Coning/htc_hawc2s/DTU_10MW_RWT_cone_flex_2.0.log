@@ -13,10 +13,10 @@
  ***********************************************************************
 ________________________________________________________________________
   Log file output
-                                                       Time : 12:24:54
-                                                       Date : 02:10.2026
+                                                       Time : 12:50:28
+                                                       Date : 08:12.2026
 ________________________________________________________________________
- Opening main command file: .\htc_hawc2s\DTU_10MW_RWT_cone_hawc2s_1wsp_1.0.htc
+ Opening main command file: .\htc_hawc2s\DTU_10MW_RWT_cone_flex_2.0.htc
  Current directory is C:\DTU\GIT\hawc2_coning\DTU_10_MW_Coning
  Reading data of main body : tower
  Succes opening ./data/DTU_10MW_RWT_Tower_st.dat
@@ -79,12 +79,12 @@ ________________________________________________________________________
  Fix1 constraint input commands read with succes
  Fix1 constraint input commands read with succes
  Fix1 constraint input commands read with succes
- Fix1 constraint input commands read with succes
- Fix1 constraint input commands read with succes
- Fix1 constraint input commands read with succes
  bearing2 constraint input commands read with succes
  bearing2 constraint input commands read with succes
  bearing2 constraint input commands read with succes
+ Fix1 constraint input commands read with succes
+ Fix1 constraint input commands read with succes
+ Fix1 constraint input commands read with succes
  constraint input commands read with succes
  Topologi commands read with succes
  Succes opening ./data/a_clt_table.dat
@@ -141,10 +141,39 @@ Warning: Zero lift aoa not between -15 and 15 deg at sect 12. Treated as fully s
 Warning: Zero lift aoa not between -15 and 15 deg at sect 13. Treated as fully separated.
 Warning: Zero lift aoa not between -15 and 15 deg at sect 14. Treated as fully separated.
 ********************* Computing steady state *********************
- Incl. torsional deform:  F
+ Incl. torsional deform:  T
  Incl. tip correction  :  T
  Incl. induction       :  T
  Comp. gradients       :  F
-Processing computation no.  1 of  1
+Processing computation no.  1 of 30
+Processing computation no.  2 of 30
+Processing computation no.  3 of 30
+Processing computation no.  4 of 30
+Processing computation no.  5 of 30
+Processing computation no.  6 of 30
+Processing computation no.  7 of 30
+Processing computation no.  8 of 30
+Processing computation no.  9 of 30
+Processing computation no. 10 of 30
+Processing computation no. 11 of 30
+Processing computation no. 12 of 30
+Processing computation no. 13 of 30
+Processing computation no. 14 of 30
+Processing computation no. 15 of 30
+Processing computation no. 16 of 30
+Processing computation no. 17 of 30
+Processing computation no. 18 of 30
+Processing computation no. 19 of 30
+Processing computation no. 20 of 30
+Processing computation no. 21 of 30
+Processing computation no. 22 of 30
+Processing computation no. 23 of 30
+Processing computation no. 24 of 30
+Processing computation no. 25 of 30
+Processing computation no. 26 of 30
+Processing computation no. 27 of 30
+Processing computation no. 28 of 30
+Processing computation no. 29 of 30
+Processing computation no. 30 of 30
  ...done
  Continue log
