@@ -1,0 +1,232 @@
+________________________________________________________________________________________________________________________
+  Version ID : 13.2.0
+                                                            Time : 23:43:26
+                                                            Date : 17:11.2026
+________________________________________________________________________________________________________________________
+  Result file : ./res/DTU_10MW_cone_nopitch_wsp11.5_scurve_2.dat
+________________________________________________________________________________________________________________________
+   Scans    Channels    Time [sec]        Format
+      30000     109          300.000       BINARY
+
+  Channel   Variable Description               
+
+      1      Time                           s          Time
+      2      bea1 angle                     deg        shaft_rot angle
+      3      bea1 angle_speed               rpm        shaft_rot angle speed
+      4      bea2 angle                     deg        cone1 angle
+      5      bea2 angle_speed               deg/s      cone1 angle speed
+      6      bea2 angle                     deg        cone2 angle
+      7      bea2 angle_speed               deg/s      cone2 angle speed
+      8      bea2 angle                     deg        cone3 angle
+      9      bea2 angle_speed               deg/s      cone3 angle speed
+     10       Omega                         rad/s       Rotor speed
+     11      Ae rot. torque                 kNm        Aero rotor torque
+     12      Ae rot. power                  kW         Aero rotor power
+     13      Ae rot. thrust                 kN         Aero rotor thrust
+     14      WSP gl. coo.,Vx                m/s        Free wind speed Vx, gl. coo, of gl. pos    0.00,   0.00,-119.00
+     15      WSP gl. coo.,Vy                m/s        Free wind speed Vy, gl. coo, of gl. pos    0.00,   0.00,-119.00
+     16      WSP gl. coo.,Vz                m/s        Free wind speed Vz, gl. coo, of gl. pos    0.00,   0.00,-119.00
+     17      WSP gl. coo.,Abs_vhor          m/s        Free wind speed Abs_vhor, gl. coo, of gl. pos    0.00,   0.00,-119.00
+     18      WSP gl. coo.,Vdir_hor          deg        Free wind speed Vdir_hor, gl. coo, of gl. pos    0.00,   0.00,-119.00
+     19      Mx coo: tower                  kNm        MomentMx Mbdy:tower nodenr:   1 coo: tower  tower base
+     20      My coo: tower                  kNm        MomentMy Mbdy:tower nodenr:   1 coo: tower  tower base
+     21      Mz coo: tower                  kNm        MomentMz Mbdy:tower nodenr:   1 coo: tower  tower base
+     22      Mx coo: tower                  kNm        MomentMx Mbdy:tower nodenr:  11 coo: tower  tower yaw bearing
+     23      My coo: tower                  kNm        MomentMy Mbdy:tower nodenr:  11 coo: tower  tower yaw bearing
+     24      Mz coo: tower                  kNm        MomentMz Mbdy:tower nodenr:  11 coo: tower  tower yaw bearing
+     25      Mx coo: shaft                  kNm        MomentMx Mbdy:shaft nodenr:   4 coo: shaft  main bearing
+     26      My coo: shaft                  kNm        MomentMy Mbdy:shaft nodenr:   4 coo: shaft  main bearing
+     27      Mz coo: shaft                  kNm        MomentMz Mbdy:shaft nodenr:   4 coo: shaft  main bearing
+     28      Mx coo: hub1                   kNm        MomentMx Mbdy:blade1 nodenr:   1 coo: hub1  blade1 root ipop
+     29      My coo: hub1                   kNm        MomentMy Mbdy:blade1 nodenr:   1 coo: hub1  blade1 root ipop
+     30      Mz coo: hub1                   kNm        MomentMz Mbdy:blade1 nodenr:   1 coo: hub1  blade1 root ipop
+     31      Mx coo: hub2                   kNm        MomentMx Mbdy:blade2 nodenr:   1 coo: hub2  blade2 root ipop
+     32      My coo: hub2                   kNm        MomentMy Mbdy:blade2 nodenr:   1 coo: hub2  blade2 root ipop
+     33      Mz coo: hub2                   kNm        MomentMz Mbdy:blade2 nodenr:   1 coo: hub2  blade2 root ipop
+     34      Mx coo: hub3                   kNm        MomentMx Mbdy:blade3 nodenr:   1 coo: hub3  blade3 root ipop
+     35      My coo: hub3                   kNm        MomentMy Mbdy:blade3 nodenr:   1 coo: hub3  blade3 root ipop
+     36      Mz coo: hub3                   kNm        MomentMz Mbdy:blade3 nodenr:   1 coo: hub3  blade3 root ipop
+     37      Mx coo: blade1                 kNm        MomentMx Mbdy:blade1 nodenr:   1 coo: blade1  blade1 root flped
+     38      My coo: blade1                 kNm        MomentMy Mbdy:blade1 nodenr:   1 coo: blade1  blade1 root flped
+     39      Mz coo: blade1                 kNm        MomentMz Mbdy:blade1 nodenr:   1 coo: blade1  blade1 root flped
+     40      Mx coo: blade2                 kNm        MomentMx Mbdy:blade2 nodenr:   1 coo: blade2  blade2 root flped
+     41      My coo: blade2                 kNm        MomentMy Mbdy:blade2 nodenr:   1 coo: blade2  blade2 root flped
+     42      Mz coo: blade2                 kNm        MomentMz Mbdy:blade2 nodenr:   1 coo: blade2  blade2 root flped
+     43      Mx coo: blade3                 kNm        MomentMx Mbdy:blade3 nodenr:   1 coo: blade3  blade3 root flped
+     44      My coo: blade3                 kNm        MomentMy Mbdy:blade3 nodenr:   1 coo: blade3  blade3 root flped
+     45      Mz coo: blade3                 kNm        MomentMz Mbdy:blade3 nodenr:   1 coo: blade3  blade3 root flped
+     46      Mx coo: hub1                   kNm        MomentMx Mbdy:hub1 nodenr:   1 coo: hub1  blade1 rotorcenter ipop
+     47      My coo: hub1                   kNm        MomentMy Mbdy:hub1 nodenr:   1 coo: hub1  blade1 rotorcenter ipop
+     48      Mz coo: hub1                   kNm        MomentMz Mbdy:hub1 nodenr:   1 coo: hub1  blade1 rotorcenter ipop
+     49      State pos x  coo: global       m          State pos x  Mbdy:tower E-nr:  10 Z-rel:1.00 coo: global  tower top fa displ
+     50      State pos y  coo: global       m          State pos y  Mbdy:tower E-nr:  10 Z-rel:1.00 coo: global  tower top ss displ
+     51      State acc x  coo: global       m/s^2      State acc x  Mbdy:tower E-nr:  10 Z-rel:1.00 coo: global  tower top fa acc
+     52      State acc y  coo: global       m/s^2      State acc y  Mbdy:tower E-nr:  10 Z-rel:1.00 coo: global  tower top ss acc
+     53      State pos x  coo: blade1       m          State pos x  Mbdy:blade1 E-nr:  26 Z-rel:1.00 coo: blade1  blade1 tip pos
+     54      State pos y  coo: blade1       m          State pos y  Mbdy:blade1 E-nr:  26 Z-rel:1.00 coo: blade1  blade1 tip pos
+     55      State pos z  coo: blade1       m          State pos z  Mbdy:blade1 E-nr:  26 Z-rel:1.00 coo: blade1  blade1 tip pos
+     56      State pos x  coo: blade2       m          State pos x  Mbdy:blade2 E-nr:  26 Z-rel:1.00 coo: blade2  blade2 tip pos
+     57      State pos y  coo: blade2       m          State pos y  Mbdy:blade2 E-nr:  26 Z-rel:1.00 coo: blade2  blade2 tip pos
+     58      State pos z  coo: blade2       m          State pos z  Mbdy:blade2 E-nr:  26 Z-rel:1.00 coo: blade2  blade2 tip pos
+     59      State pos x  coo: blade3       m          State pos x  Mbdy:blade3 E-nr:  26 Z-rel:1.00 coo: blade3  blade3 tip pos
+     60      State pos y  coo: blade3       m          State pos y  Mbdy:blade3 E-nr:  26 Z-rel:1.00 coo: blade3  blade3 tip pos
+     61      State pos z  coo: blade3       m          State pos z  Mbdy:blade3 E-nr:  26 Z-rel:1.00 coo: blade3  blade3 tip pos
+     62      State pos x  coo: global       m          State pos x  Mbdy:blade1 E-nr:  26 Z-rel:1.00 coo: global  gl blade1 tip pos
+     63      State pos y  coo: global       m          State pos y  Mbdy:blade1 E-nr:  26 Z-rel:1.00 coo: global  gl blade1 tip pos
+     64      State pos z  coo: global       m          State pos z  Mbdy:blade1 E-nr:  26 Z-rel:1.00 coo: global  gl blade1 tip pos
+     65      WSP Vy, glco, R= 72.3          m/s        Wind speed Vy of blade   1 at radius  72.33, global coo.
+     66      Alfa, R= 72.3                  deg        Angle of attack of blade   1 at radius  72.33
+     67      Alfa, R= 72.3                  deg        Angle of attack of blade   2 at radius  72.33
+     68      Alfa, R= 72.3                  deg        Angle of attack of blade   3 at radius  72.33
+     69      Cl, R= 72.5                    deg        Cl of blade   1 at radius  72.33
+     70      Cl, R= 72.5                    deg        Cl of blade   2 at radius  72.33
+     71      Cl, R= 72.5                    deg        Cl of blade   3 at radius  72.33
+     72      Cd, R= 72.5                    deg        Cd of blade   1 at radius  72.33
+     73      Cd, R= 72.5                    deg        Cd of blade   2 at radius  72.33
+     74      Cd, R= 72.5                    deg        Cd of blade   3 at radius  72.33
+     75      DLL inp   1:   1               -          DLL :  1 inpvec :   1  generator torque reference [nm]
+     76      DLL inp   1:   2               -          DLL :  1 inpvec :   2  pitch angle reference of blade 1 [rad]
+     77      DLL inp   1:   3               -          DLL :  1 inpvec :   3  pitch angle reference of blade 2 [rad]
+     78      DLL inp   1:   4               -          DLL :  1 inpvec :   4  pitch angle reference of blade 3 [rad]
+     79      DLL inp   1:   5               -          DLL :  1 inpvec :   5  power reference [w]
+     80      DLL inp   1:   6               -          DLL :  1 inpvec :   6  filtered wind speed [m/s]
+     81      DLL inp   1:   7               -          DLL :  1 inpvec :   7  filtered rotor speed [rad/s]
+     82      DLL inp   1:   8               -          DLL :  1 inpvec :   8  filtered rotor speed error for torque [rad/s]
+     83      DLL inp   1:   9               -          DLL :  1 inpvec :   9  bandpass filtered rotor speed [rad/s]
+     84      DLL inp   1:  10               -          DLL :  1 inpvec :  10  proportional term of torque contr. [nm]
+     85      DLL inp   1:  11               -          DLL :  1 inpvec :  11  integral term of torque controller [nm]
+     86      DLL inp   1:  12               -          DLL :  1 inpvec :  12  minimum limit of torque [nm]
+     87      DLL inp   1:  13               -          DLL :  1 inpvec :  13  maximum limit of torque [nm]
+     88      DLL inp   1:  14               -          DLL :  1 inpvec :  14  torque limit switch based on pitch [-]
+     89      DLL inp   1:  15               -          DLL :  1 inpvec :  15  filtered rotor speed error for pitch [rad/s]
+     90      DLL inp   1:  16               -          DLL :  1 inpvec :  16  power error for pitch [w]
+     91      DLL inp   1:  17               -          DLL :  1 inpvec :  17  proportional term of pitch controller [rad]
+     92      DLL inp   1:  18               -          DLL :  1 inpvec :  18  integral term of pitch controller [rad]
+     93      DLL inp   1:  19               -          DLL :  1 inpvec :  19  minimum limit of pitch [rad]
+     94      DLL inp   1:  20               -          DLL :  1 inpvec :  20  maximum limit of pitch [rad]
+     95      DLL inp   1:  21               -          DLL :  1 inpvec :  21  torque reference from dt dammper [nm]
+     96      DLL inp   1:  22               -          DLL :  1 inpvec :  22  status signal [-]
+     97      DLL inp   1:  23               -          DLL :  1 inpvec :  23  total added pitch rate [rad/s]
+     98      DLL inp   1:  24               -          DLL :  1 inpvec :  24  filtered mean pitch for gain sch [rad]
+     99      DLL inp   1:  25               -          DLL :  1 inpvec :  25  flag for mechnical brake [0=off/1=on]
+    100      DLL inp   1:  26               -          DLL :  1 inpvec :  26  flag for emergency pitch stop [0=off/1=on]
+    101      DLL inp   1:  27               -          DLL :  1 inpvec :  27  lp filtered acceleration level [m/s^2]
+    102      DLL inp   1:  31               -          DLL :  1 inpvec :  31  monitored average of reference pitch [rad]
+    103      DLL inp   1:  32               -          DLL :  1 inpvec :  32  monitored ave. of actual pitch (blade 1) [rad]
+    104      DLL inp   2:   1               -          DLL :  2 inpvec :   1  mgen lss [nm]
+    105      DLL inp   2:   2               -          DLL :  2 inpvec :   2  pelec [w]
+    106      DLL inp   2:   3               -          DLL :  2 inpvec :   3  mframe [nm]
+    107      DLL inp   2:   4               -          DLL :  2 inpvec :   4  mgen hss [nm]
+    108      DLL inp   2:   8               -          DLL :  2 inpvec :   8  grid flag [0=run/1=stop]
+    109      DLL inp   3:   1               -          DLL :  3 inpvec :   1  min. distance bladetips tower [m]
+________________________________________________________________________________________________________________________
+Scale factors:
+  9.37500E-03
+  1.12499E-02
+  3.49190E-04
+  6.25000E-05
+  1.56249E-05
+  6.25000E-05
+  1.56249E-05
+  6.25000E-05
+  1.56249E-05
+  3.65558E-05
+  4.16110E-01
+  3.93159E-01
+  5.53294E-02
+  1.00000E+00
+  3.59375E-04
+  1.00000E+00
+  3.59375E-04
+  1.00000E+00
+  6.38250E+00
+  9.44275E-01
+  1.10853E-01
+  3.55846E-01
+  3.65554E-01
+  1.07555E-01
+  3.31983E-01
+  2.84453E-01
+  3.55489E-01
+  1.19968E+00
+  4.85890E-01
+  1.94700E-02
+  1.19967E+00
+  5.93427E-01
+  1.93667E-02
+  1.19949E+00
+  5.33243E-01
+  1.93218E-02
+  1.19968E+00
+  4.85890E-01
+  7.07027E-03
+  1.19967E+00
+  5.93427E-01
+  8.03881E-03
+  1.19949E+00
+  5.33243E-01
+  7.40551E-03
+  1.26206E+00
+  5.30873E-01
+  1.94176E-02
+  4.79419E-06
+  2.55329E-05
+  1.54398E-05
+  2.09624E-05
+  5.25135E-05
+  2.48377E-04
+  2.70240E-03
+  5.25176E-05
+  2.48395E-04
+  2.70237E-03
+  5.25157E-05
+  2.48346E-04
+  2.70236E-03
+  2.79142E-03
+  6.24286E-04
+  6.50689E-03
+  3.59375E-04
+  2.62289E-04
+  2.62504E-04
+  2.61627E-04
+  4.15917E-05
+  4.16261E-05
+  4.15289E-05
+  4.92508E-07
+  4.80141E-07
+  4.83167E-07
+  3.32840E+02
+  4.47241E-05
+  4.47241E-05
+  4.47241E-05
+  3.16093E+02
+  3.59375E-04
+  3.65663E-05
+  5.88984E-06
+  1.00000E+00
+  4.70301E+02
+  7.20411E+02
+  3.32696E+02
+  3.43927E+02
+  1.00000E+00
+  1.23997E-05
+  3.12500E+02
+  1.43800E-05
+  3.94306E-05
+  1.20505E-06
+  4.47241E-05
+  1.00000E+00
+  1.00000E+00
+  1.00000E+00
+  1.00000E+00
+  1.00000E+00
+  1.00000E+00
+  5.98120E-06
+  1.00000E+00
+  1.00000E+00
+  3.54082E+02
+  3.16133E+02
+  1.00000E+00
+  3.54082E+02
+  1.00000E+00
+  2.35896E-03

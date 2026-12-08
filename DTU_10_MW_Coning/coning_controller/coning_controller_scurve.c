@@ -13,10 +13,10 @@
 // CONTROLLER PARAMETERS
 // =====================================================
 
-static double gamma_max = 2.0;  // [deg]
-static double T_max = 1500.0;   // [kN]
-static double T_reset = 900.0;  // [kN]
-static double max_rate = 0.5;   // [deg/s]
+static double gamma_max = 2.0;    // [deg]
+static double P_max = 10640.0;     // [kW]
+static double P_reset = 9000.0;   // [kW]
+static double max_rate = 1.0;     // [deg/s]
 
 // =====================================================
 // CONTROLLER STATES
@@ -31,10 +31,7 @@ enum ControllerState {
 
 static enum ControllerState state = UNCONED;
 
-// Current commanded coning angle
 static double gamma = 0.0;
-
-// S-curve trajectory parameters
 static double gamma_start = 0.0;
 static double gamma_end = 0.0;
 static double t_start = 0.0;
@@ -47,11 +44,9 @@ static double ramp_duration = 0.0;
 
 static double smoothstep(double s)
 {
-    // Limit normalized time to [0, 1]
     if (s < 0.0) s = 0.0;
     if (s > 1.0) s = 1.0;
 
-    // Quintic S-curve
     return 10.0*s*s*s
          - 15.0*s*s*s*s
          + 6.0*s*s*s*s*s;
@@ -59,7 +54,7 @@ static double smoothstep(double s)
 
 
 // =====================================================
-// START A NEW CONING MOVEMENT
+// START A NEW MOVEMENT
 // =====================================================
 
 static void start_movement(
@@ -71,7 +66,6 @@ static void start_movement(
     gamma_end = target_angle;
     t_start = time;
 
-    // Duration based on peak angular velocity
     ramp_duration = 1.875 *
         fabs(gamma_end - gamma_start) / max_rate;
 
@@ -87,23 +81,21 @@ EXPORT void CALL initialize(
     double *input,
     double *output)
 {
-    // Read HTC initialization parameters
     gamma_max = input[0];
-    T_max = input[1];
-    T_reset = input[2];
+    P_max = input[1];
+    P_reset = input[2];
     max_rate = input[3];
 
-    // Validate parameters
     if (!isfinite(gamma_max) || gamma_max <= 0.0 ||
-        !isfinite(T_max) || !isfinite(T_reset) ||
-        T_reset >= T_max ||
+        !isfinite(P_max) || P_max <= 0.0 ||
+        !isfinite(P_reset) || P_reset < 0.0 ||
+        P_reset >= P_max ||
         !isfinite(max_rate) || max_rate <= 0.0)
     {
         output[0] = 0.0;
         return;
     }
 
-    // Reset controller state
     gamma = 0.0;
     gamma_start = 0.0;
     gamma_end = 0.0;
@@ -124,27 +116,21 @@ EXPORT void CALL update(
     double *input,
     double *output)
 {
-    // Read HAWC2 signals
-    double time = input[0];    // [s]
-    double thrust = input[1];  // [kN]
+    double time = input[0];   // [s]
+    double power = input[1];  // [kW]
 
-    // -------------------------------------------------
-    // 1. CHECK THRUST AND START MOVEMENT
-    // -------------------------------------------------
+    // 1. POWER-BASED ACTIVATION
 
-    if (state == UNCONED && thrust > T_max)
+    if (state == UNCONED && power > P_max)
     {
         start_movement(time, gamma_max, CONING);
     }
-
-    else if (state == CONED && thrust < T_reset)
+    else if (state == CONED && power < P_reset)
     {
         start_movement(time, 0.0, RETURNING);
     }
 
-    // -------------------------------------------------
-    // 2. COMPUTE S-CURVE TRAJECTORY
-    // -------------------------------------------------
+    // 2. S-CURVE TRAJECTORY
 
     if (state == CONING || state == RETURNING)
     {
@@ -152,31 +138,23 @@ EXPORT void CALL update(
 
         if (s >= 1.0)
         {
-            // Movement complete
             gamma = gamma_end;
 
             if (state == CONING)
-            {
                 state = CONED;
-            }
             else
-            {
                 state = UNCONED;
-            }
         }
         else
         {
-            // Calculate smooth coning angle
             gamma = gamma_start +
                 (gamma_end - gamma_start) * smoothstep(s);
         }
     }
 
-    // -------------------------------------------------
-    // 3. APPLY COLLECTIVE CONING
-    // -------------------------------------------------
+    // 3. COLLECTIVE CONING
 
-    output[0] = gamma;  // Cone 1
-    output[1] = gamma;  // Cone 2
-    output[2] = gamma;  // Cone 3
+    output[0] = gamma;
+    output[1] = gamma;
+    output[2] = gamma;
 }

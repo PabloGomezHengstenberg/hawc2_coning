@@ -477,7 +477,59 @@ class MyHTC(HTCFile):
         # Set initialization parameter
         controller.init.constant = [1, float(coning_target)]
 
+    def _set_fixed_pitch(self, htc_path, pitch_angle=0.0):
+        """Replace active pitch demands with fixed angles [deg]."""
+        import re
 
+        if not np.isfinite(pitch_angle):
+            raise ValueError("pitch_angle must be finite.")
+
+        # HAWC2 pitch servo expects angles in radians
+        pitch_rad = np.deg2rad(pitch_angle)
+
+        htc_path = Path(htc_path)
+        text = htc_path.read_text(encoding="utf-8")
+
+        # Locate the pitch servo DLL block
+        pattern = (
+            r"begin\s+type2_dll\s*;"
+            r"(?:(?!end\s+type2_dll\s*;).)*?"
+            r"name\s+servo_with_limits\s*;"
+            r".*?end\s+type2_dll\s*;"
+        )
+
+        match = re.search(pattern, text, flags=re.I | re.S)
+
+        if match is None:
+            raise ValueError("Pitch servo DLL not found.")
+
+        block = match.group(0)
+
+        # Replace each pitch reference with a constant
+        for channel in (2, 3, 4):
+            line_pattern = (
+                rf"(?m)^[ \t]*dll\s+inpvec\s+1\s+"
+                rf"{channel}\s*;[^\n]*"
+            )
+
+            replacement = (
+                f"       general constant {pitch_rad:.10f};"
+                f"  Fixed pitch {pitch_angle} deg"
+            )
+
+            block, count = re.subn(
+                line_pattern, replacement, block, flags=re.I
+            )
+
+            if count != 1:
+                raise ValueError(
+                    f"Expected one pitch input channel {channel}, "
+                    f"found {count}."
+                )
+
+        text = text[:match.start()] + block + text[match.end():]
+        htc_path.write_text(text, encoding="utf-8")
+        
         
     def make_hawc2(
         self,
@@ -491,6 +543,8 @@ class MyHTC(HTCFile):
         coning_dll=None,
         coning_target=10.0,
         opt_path=None,
+        pitch_control=True,
+        fixed_pitch_angle=0.0,
         tilt=None,
         rigid=False,
         withdrag=True,
@@ -564,6 +618,15 @@ class MyHTC(HTCFile):
             append,
             subfolder=subfolder,
             resdir=resdir,
+        )
+
+        # Fixed-pitch configuration
+        if not pitch_control:
+            htc_path = Path(save_dir) / subfolder / name
+
+            self._set_fixed_pitch(
+                htc_path=htc_path,
+                pitch_angle=fixed_pitch_angle,
         )
 
         print(f"HAWC2 file saved: {name}")

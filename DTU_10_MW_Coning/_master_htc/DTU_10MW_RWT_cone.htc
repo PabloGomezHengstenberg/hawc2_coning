@@ -364,7 +364,7 @@ begin wind ;  wind input to structure
   center_pos0             0.0 0.0 -119 ; hub height
   shear_format            3 0.2 ;  0=no mean wind, 1=constant, 2=log, 3=power, 4=linear
   turb_format             0     ;  0=none, 1=mann,2=flex
-  tower_shadow_method     3     ;  0=none, 1=potential flow, 2=jet, 3=potential flow 2
+  tower_shadow_method     0     ;  0=none, 1=potential flow, 2=jet, 3=potential flow 2
   wind_ramp_factor   0.0 80.0 0.4 1.0 ;  ramp wind from 40% to 100% starting at 0s and ending at 80s
   scale_time_start        100   ; scale Mann turbulence (if given) to correct TI starting at 100 s
 ;
@@ -416,16 +416,16 @@ end aero ;
 ;-------------------------------------------------------------------------------------------------  
 begin dll;  dlls used in model
 ;
-  begin type2_dll;  1. dtu basic controller
+  begin type2_dll;
     name dtu_we_controller ;
-    filename  ./control/dtu_we_controller_64.dll ;
+    filename  ./control/dtu_we_controller.dll ;
     dll_subroutine_init init_regulation_advanced ;
     dll_subroutine_update update_regulation ;
     arraysizes_init  100 1 ;
     arraysizes_update  100 100 ;
 	begin init ;
        ; Overall parameters
-      constant   1 10000.0    	; Rated electrical power [kW]                         
+      constant   1 10000.0    	; Rated power [kW]                         
       constant   2   0.628    	; Minimum rotor (LSS) speed [rad/s]
       constant   3   1.005    	; Rated rotor (LSS) speed [rad/s]
       constant   4  15.6E+06  	; Maximum allowable generator torque [Nm]
@@ -438,20 +438,20 @@ begin dll;  dlls used in model
       constant   9   0.7    	; Damping ratio of speed filter [-]
       constant  10   1.80   	; Frequency of free-free DT torsion mode [Hz], if zero no notch filter used
       ; Partial load control parameters
-      constant  11   0.100946E+08 ; Optimal Cp tracking K factor [Nm/(rad/s)^2], ;
+      constant  11   13013100.0 ; Optimal Cp tracking K factor [Nm/(rad/s)^2], ;
                                 ; Qg=K*Omega^2, K=eta*0.5*rho*A*Cp_opt*R^3/lambda_opt^3                     
-      constant  12   0.708231E+08 ; Proportional gain of torque controller [Nm/(rad/s)]
-      constant  13   0.158927E+08 ; Integral gain of torque controller [Nm/rad]
+      constant  12   0.683456e8 ; Proportional gain of torque controller [Nm/(rad/s)]
+      constant  13   0.153367e8 ; Integral gain of torque controller [Nm/rad]
       constant  14   0.0    	; Differential gain of torque controller [Nm/(rad/s^2)]
 ;     Full load control parameters
       constant  15   1      	; Generator control switch [1=constant power, 0=constant torque]
-      constant  16   0.139489E+01    ; Proportional gain of pitch controller [rad/(rad/s)]
-      constant  17   0.334225E+00   ; Integral gain of pitch controller [rad/rad]
+      constant  16   1.06713    ; Proportional gain of pitch controller [rad/(rad/s)]
+      constant  17   0.242445   ; Integral gain of pitch controller [rad/rad]
       constant  18   0.0    	; Differential gain of pitch controller [rad/(rad/s^2)]
       constant  19   0.4e-8 	; Proportional power error gain [rad/W]
       constant  20   0.4e-8 	; Integral power error gain [rad/(Ws)]
-      constant  21 	 11.61083       ; Coefficient of linear term in aerodynamic gain scheduling, KK1 [deg]
-      constant  22 	 458.60541      ; Coefficient of quadratic term in aerodynamic gain scheduling, KK2 [deg^2] &
+      constant  21 	 11.4       ; Coefficient of linear term in aerodynamic gain scheduling, KK1 [deg]
+      constant  22 	 402.9      ; Coefficient of quadratic term in aerodynamic gain scheduling, KK2 [deg^2] &
 								; (if zero, KK1 = pitch angle at double gain)
       constant  23   1.3    	; Relative speed for double nonlinear gain [-]
 ;     Cut-in simulation parameters
@@ -522,7 +522,7 @@ begin dll;  dlls used in model
       constant 73     0.0 ; Max low-pass filtered tower top acceleration level before initiating safety system alarm (shut-down) [m/s^2] (Default 1.1 x input 46 used if zero)	  
       constant 74     0.0 ; Time constant of 1st order filter on tower top acceleration [1/1P] (Default 1 used if zero)	  
 ;     Pitch deviation monitor parameters	  
-      constant 75       0 ; Parameters for pitch deviation monitoring. The format is 1,nnn,mmm 	  
+      constant 75 1005020 ; Parameters for pitch deviation monitoring. The format is 1,nnn,mmm 	  
                           ; where 'nnn' [s] is the period of the moving average and 'mmm' is threshold of the deviation [0.1 deg] (functionality is inactive if value $<$ 1,000,000)	  
 ;     Gear ratio	  
       constant 76     0.0 ; Gear ratio used for the calculation of the LSS rotational speeds and the HSS generator torque reference [-] (Default 1 if zero)	  
@@ -542,9 +542,9 @@ begin dll;  dlls used in model
     end output;    
   end type2_dll;
 ;
-   begin type2_dll;  2. generator servo
+   begin type2_dll;
      name generator_servo ;
-     filename  ./control/generator_servo_64.dll ;
+     filename  ./control/generator_servo.dll ;
      dll_subroutine_init init_generator_servo ;
      dll_subroutine_update update_generator_servo ;
      arraysizes_init  100 1 ;
@@ -571,9 +571,9 @@ begin dll;  dlls used in model
      end actions;
    end type2_dll;
 ;
-   begin type2_dll;  3. mechanical brake
+   begin type2_dll;
      name mech_brake ;
-     filename  ./control/mech_brake_64.dll ;
+     filename  ./control/mech_brake.dll ;
      dll_subroutine_init init_mech_brake ;
      dll_subroutine_update update_mech_brake ;
      arraysizes_init    100 1 ;
@@ -596,9 +596,9 @@ begin dll;  dlls used in model
      end actions;
    end type2_dll;
 ;
-  begin type2_dll;  4. pitch servo
+  begin type2_dll;
     name servo_with_limits ;
-    filename  ./control/servo_with_limits_64.dll ;
+    filename  ./control/servo_with_limits.dll ;
     dll_subroutine_init init_servo_with_limits ;
     dll_subroutine_update update_servo_with_limits ;
     arraysizes_init  100 1 ;
@@ -630,26 +630,28 @@ begin dll;  dlls used in model
     end actions;                      
   end type2_dll;
 ;
-  begin type2_dll;  5. blade-tip tower clearance calculations
-    name towerclearance_mblade ;
-    filename  ./control/towerclearance_mblade_64.dll ;
-    dll_subroutine_init initialize ;
-    dll_subroutine_update update ;
-    arraysizes_init  3 1 ;
-    arraysizes_update  15 6 ;
-    begin init ;    Variables passed into initialization function
-      constant  1 4.15  ; Tower radius at tower bottom [m] 
-      constant  2 2.75  ; Tower radius at tower top [m]
-      constant  3    3  ; Number of points to check [-]
-    end init ;
-    begin output;   Variables passed into update function
-      mbdy state pos tower    1 0.0 global ; [1,2,3] global coordinates of tower base
-      mbdy state pos tower   10 1.0 global ; [4,5,6] global coordinates of tower top
-      mbdy state pos blade1  26 1.0 global  ; [7,8,9] global coordinates of point 1 (blade 1 tip)
-      mbdy state pos blade2  26 1.0 global  ; [10,11,12] global coordinates of point 2 (blade 2 tip)
-  	mbdy state pos blade3  26 1.0 global  ; [13,14,15] global coordinates of point 3 (blade 3 tip)
-    end output;           
-  end type2_dll;
+;	--- DLL for tower-blade tip distance -- ;
+;-------------------------------------------
+begin type2_dll;
+  name towerclearance_mblade ;
+  filename  ./control/towerclearance_mblade.dll ;
+  dll_subroutine_init initialize ;
+  dll_subroutine_update update ;
+  arraysizes_init  3 1 ;
+  arraysizes_update  15 6 ;
+  begin init ;    Variables passed into initialization function
+    constant  1 4.15  ; Tower radius at tower bottom [m] 
+    constant  2 2.75  ; Tower radius at tower top [m]
+    constant  3    3  ; Number of points to check [-]
+  end init ;
+  begin output;   Variables passed into update function
+    mbdy state pos tower    1 0.0 global ; [1,2,3] global coordinates of tower base
+    mbdy state pos tower   10 1.0 global ; [4,5,6] global coordinates of tower top
+    mbdy state pos blade1  26 1.0 global  ; [7,8,9] global coordinates of point 1 (blade 1 tip)
+    mbdy state pos blade2  26 1.0 global  ; [10,11,12] global coordinates of point 2 (blade 2 tip)
+	mbdy state pos blade3  26 1.0 global  ; [13,14,15] global coordinates of point 3 (blade 3 tip)
+  end output;           
+end type2_dll;
 ;
 begin type2_dll;
     name coning_controller;
@@ -662,7 +664,7 @@ begin type2_dll;
         constant 1 2.0;     gamma_max [deg]
         constant 2 1532.0;   T_max [kN]
         constant 3 900.0;   T_reset [kN]
-        constant 4 1.0;      max_rate [deg/s]
+        constant 4 0.5;      max_rate [deg/s]
     end init;
     begin output;
         general time;
