@@ -1,0 +1,4 @@
+Configuration,Relative stiffness,Minimum clearance [m],Maximum power [MW],Maximum thrust [MN],Peak abs. flapwise moment [MNm]
+Reference,1.0,8.781704149435328,10.638989330000001,1.571912589,30.92557677
+Fixed 2 deg,0.75,8.838697089403684,10.64012955,1.574603125,30.8205819
+Optimized,0.75,8.838697089403684,10.64012955,1.574603125,30.8205819
