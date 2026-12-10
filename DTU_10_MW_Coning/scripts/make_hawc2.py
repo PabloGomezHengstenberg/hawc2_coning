@@ -1,46 +1,48 @@
-"""Make HAWC2S files from a master htc file.
-
-This file should create the following htc files:
- * _hawc2s_1wsp.htc
- * _hawc2s_multitsr.htc
- * _hawc2s_rigid.htc
- * _hawc2s_flex.htc
- * _hawc2s_ctrltune_fX_dY_C[T/P].htc (7 files)
- * ...and more?
-
-We recommend saving the HAWC2S files in a dedicated subfolder. If you
-do this, note that you will need to move the htc before running HAWCStab2.
-
-Requires myteampack (which requires lacbox).
-"""
+"""Generate fixed-coning HAWC2 cases with the original pitch controller."""
 
 from pathlib import Path
-
 from mypack import MyHTC
 
-# file names and paths
-DESIGN_NAME = "dtu_10mw"
-ROOT = Path(__file__).parents[1]  # root is one level up
-MASTER_FILE = ROOT / "_master_htc" / "DTU_10MW_RWT_cone.htc"  # your master htc file
-TARGET_DIR = ROOT / "htc_hawc2"  # where to save the htc files this script will make
+ROOT = Path(__file__).resolve().parents[1]
+MASTER_FILE = ROOT / "_master_htc" / "DTU_10MW_RWT_cone_fix.htc"
+TARGET_DIR = ROOT / "htc_hawc2"
+CONE_ANGLES = [-2.0, -1.5, -1.0, -0.5, 0.0]  # additional coning [deg]
+CUT_IN, CUT_OUT, WIND_INCREMENT = 4.0, 25.0, 1.0  # m/s
+STEP_DURATION = 40.0  # seconds between wind-step starts
+N_WIND_STEPS = round((CUT_OUT - CUT_IN) / WIND_INCREMENT)
 
-GENSPEED = (0, 480)  # minimum and maximum generator speed [rpm]
+
+def main():
+    TARGET_DIR.mkdir(parents=True, exist_ok=True)
+    for cone in CONE_ANGLES:
+        htc = MyHTC(MASTER_FILE)
+        # Preserve the startup ramp, then hold cut-in wind for 40 seconds
+        # before the first increase. Subsequent steps remain 40 seconds apart.
+        ramp_end = max(
+            (line.values[1] for line in htc.wind.contents.values()
+             if line.name_ == "wind_ramp_factor"),
+            default=0.0,
+        )
+        first_step_time = ramp_end + STEP_DURATION
+        time_stop = first_step_time + N_WIND_STEPS * STEP_DURATION
+        # This master already has fixed coning joints and matching outputs.
+        # Set only their orientations; preserve its constraints and controllers.
+        htc._set_additional_coning(cone)
+        htc.make_hawc2(
+            save_dir=TARGET_DIR,
+            append=f"_{cone:.1f}_stepwind",
+            rigid=False,
+            wind_type="step",
+            wsp=CUT_IN,
+            wsp_end=CUT_OUT,
+            wsp_step=WIND_INCREMENT,
+            first_step_time=first_step_time,
+            time_stop=time_stop,
+            time_start=0,
+            # Used only to initialize rotor speed, not to replace the controller.
+            opt_path=ROOT / "opt" / "dtu_10mw_flex.opt",
+        )
 
 
-# make rigid hawc2s file for single-wsp opt file
-htc = MyHTC(MASTER_FILE)
-
-htc.make_hawc2(
-    save_dir=TARGET_DIR,
-    wsp=8.0,
-    wsp_end=12.0,
-    wsp_step=1.0,
-    time_stop=500,
-    wind_type="step",
-    append="_coning_test_scurve",
-    opt_path=f"./opt/dtu_10mw_1wsp.opt",
-    coning_dll=f"./coning_controller/coning_controller_scurve_64.dll",
-    coning_target=2.0,
-    rigid=True,
-)
-
+if __name__ == "__main__":
+    main()

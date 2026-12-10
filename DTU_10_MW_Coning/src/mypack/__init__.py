@@ -375,6 +375,7 @@ class MyHTC(HTCFile):
         wsp_step=None,
         time_stop=1000,
         shear_exponent=0.2,
+        first_step_time=100.0,
     ):
         """Configure constant or automatically stepped wind without turbulence.
 
@@ -432,12 +433,11 @@ class MyHTC(HTCFile):
         n_steps = int(round(n_steps))
 
         # Wind-step timing
-        first_step_time = 100.0
         ramp_duration = 1.0
 
         if time_stop <= first_step_time + ramp_duration:
             raise ValueError(
-                "Simulation time must exceed 101 s."
+                "Simulation time must exceed the first wind-step time plus 1 s."
             )
 
         # Distribute wind steps evenly after 100 s
@@ -513,6 +513,7 @@ class MyHTC(HTCFile):
         time_stop=1000,
         resdir="res",
         subfolder="",
+        first_step_time=100.0,
     ):
         """Create a HAWC2 file with constant or stepped wind."""
 
@@ -535,6 +536,26 @@ class MyHTC(HTCFile):
 
         elif cone_angle is not None:
             self._set_additional_coning(cone_angle)
+            # Fixed geometry: remove only the coning actuator, retaining the
+            # original turbine controller and pitch servos.
+            for key, section in list(self.dll.contents.items()):
+                if "name" in section and section["name"].values == ["coning_controller"]:
+                    del self.dll.contents[key]
+            constraints = self.new_htc_structure.constraint
+            for key, joint in list(constraints.contents.items()):
+                if joint.name_ == "bearing2" and "name" in joint:
+                    if joint["name"].values[0] in ("cone1", "cone2", "cone3"):
+                        body1, body2 = list(joint.body1.values), list(joint.body2.values)
+                        del constraints.contents[key]
+                        fixed = constraints.add_section("fix1", allow_duplicate=True)
+                        fixed.add_line("body1", body1)
+                        fixed.add_line("body2", body2)
+            # Bearing-angle output channels are invalid after fixing the joints.
+            for key, line in list(self.output.contents.items()):
+                if line.name_ == "constraint" and any(
+                    name in line.values for name in ("cone1", "cone2", "cone3")
+                ):
+                    del self.output.contents[key]
 
         # Simulation times
         self.set_time(start=time_start, stop=time_stop)
@@ -567,6 +588,7 @@ class MyHTC(HTCFile):
             wsp_step=wsp_step,
             time_stop=time_stop,
             shear_exponent=shear_exponent,
+            first_step_time=first_step_time,
         )
 
         # Output configuration

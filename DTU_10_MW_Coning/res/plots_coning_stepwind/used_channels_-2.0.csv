@@ -1,0 +1,11 @@
+key,Channel,Name,Unit,Description
+time,1,Time,s,Time
+wind,17,"WSP gl. coo.,Abs_vhor",m/s,"Free wind speed Abs_vhor, gl. coo, of gl. pos    0.00,   0.00,-119.00"
+power,105,DLL inp   2:   2,-,DLL :  2 inpvec :   2  pelec [w]
+flap,37,Mx coo: blade1,kNm,MomentMx Mbdy:blade1 nodenr:   1 coo: blade1  blade1 root flped
+edge,38,My coo: blade1,kNm,MomentMy Mbdy:blade1 nodenr:   1 coo: blade1  blade1 root flped
+rotor,10,Omega,rad/s,Rotor speed
+pitch,4,bea2 angle,deg,pitch1 angle
+aero_power,12,Ae rot. power,kW,Aero rotor power
+thrust,13,Ae rot. thrust,kN,Aero rotor thrust
+tower,19,Mx coo: tower,kNm,MomentMx Mbdy:tower nodenr:   1 coo: tower  tower base
